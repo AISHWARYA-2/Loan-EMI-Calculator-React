@@ -12,7 +12,7 @@ A fast, accessible EMI calculator built with React, TypeScript and Vite.
 ![Vitest](https://img.shields.io/badge/Tested_with-Vitest-6E9F18?logo=vitest&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-green)
 
-[Live demo](#) · [Report a bug](https://github.com/AISHWARYA-2/Loan-EMI-Calculator-React/issues)
+[Live demo](#https://loan-emi-calculator-react.vercel.app/) · [Report a bug](https://github.com/AISHWARYA-2/Loan-EMI-Calculator-React/issues)
 
 </div>
 
