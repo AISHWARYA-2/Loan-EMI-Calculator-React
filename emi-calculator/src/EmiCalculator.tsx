@@ -15,20 +15,28 @@ export default function EmiCalculator() {
   const [rate, setRate] = useState("8.5");
   const [tenure, setTenure] = useState("20");
   const [unit, setUnit] = useState<Unit>("years");
-  const [touched, setTouched] = useState({ amount: false, rate: false, tenure: false });
+  const [touched, setTouched] = useState({
+    amount: false,
+    rate: false,
+    tenure: false,
+  });
 
   const { errors, values } = useMemo(
     () => validate(amount, rate, tenure, unit),
-    [amount, rate, tenure, unit]
+    [amount, rate, tenure, unit],
   );
   const result = useMemo(
-    () => (values ? calculateEmi(values.amount, values.rate, values.months) : null),
-    [values]
+    () =>
+      values ? calculateEmi(values.amount, values.rate, values.months) : null,
+    [values],
   );
 
   const show = (k: keyof typeof touched) => touched[k] && errors[k];
-  const blur = (k: keyof typeof touched) => setTouched((t) => ({ ...t, [k]: true }));
-  const interestShare = result ? (result.totalInterest / result.totalPayment) * 100 : 0;
+  const blur = (k: keyof typeof touched) =>
+    setTouched((t) => ({ ...t, [k]: true }));
+  const interestShare = result
+    ? (result.totalInterest / result.totalPayment) * 100
+    : 0;
 
   return (
     <section className="emi" aria-labelledby={`${uid}-title`}>
@@ -93,17 +101,29 @@ export default function EmiCalculator() {
                 role="img"
                 aria-label={`${(100 - interestShare).toFixed(0)}% principal, ${interestShare.toFixed(0)}% interest`}
               >
-                <span className="split__p" style={{ width: `${100 - interestShare}%` }} />
-                <span className="split__i" style={{ width: `${interestShare}%` }} />
+                <span
+                  className="split__p"
+                  style={{ width: `${100 - interestShare}%` }}
+                />
+                <span
+                  className="split__i"
+                  style={{ width: `${interestShare}%` }}
+                />
               </div>
 
               <dl className="emi__rows">
                 <div>
-                  <dt><i className="dot dot--p" />Principal</dt>
+                  <dt>
+                    <i className="dot dot--p" />
+                    Principal
+                  </dt>
                   <dd>{inr.format(values!.amount)}</dd>
                 </div>
                 <div>
-                  <dt><i className="dot dot--i" />Total interest</dt>
+                  <dt>
+                    <i className="dot dot--i" />
+                    Total interest
+                  </dt>
                   <dd>{inr.format(result.totalInterest)}</dd>
                 </div>
                 <div className="emi__total">
@@ -129,7 +149,7 @@ interface FieldProps {
   value: string;
   onChange: (v: string) => void;
   onBlur: () => void;
-  error?: string;
+  error?: string | boolean;
   prefix?: string;
   suffix?: string;
   trailing?: ReactNode;
