@@ -20,7 +20,8 @@ A fast, accessible EMI calculator built with React, TypeScript and Vite.
 
 ## 📸 Preview
 
-<!-- Add a screenshot: save it as docs/screenshot.png and uncomment the line below -->
+<img width="1254" height="737" alt="Screenshot 2026-12-04 180902" src="https://github.com/user-attachments/assets/65469365-9717-478a-bfd9-24910b198502" />
+
 <!-- ![Loan EMI Calculator screenshot](docs/screenshot.png) -->
 
 ## ✨ Features
